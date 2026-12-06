@@ -2,6 +2,34 @@
 
 Updated 2026-12-06.
 
+- **1.7.0 is published.** It adds the installable web app: a manifest, a service worker, a
+  branded offline page, and an Install Papyrus row in Settings > About. The service worker caches
+  only public shell assets and never authenticated pages, Livewire responses, covers, reader
+  pages or downloads. The full suite passed 3,240 tests with 57,904 assertions in the checkout and
+  again on the packaged PHP 8.5.12 runtime; the six gates and both lock audits passed. The packaged
+  build holds 10,569 files with 132 licence texts and boots Laravel 13.44.1 on PHP 8.5.12. The
+  installer is 258,496,303 bytes, SHA-256
+  `707ebeefbbfdc44068586189c3576ea065066e3b010debdada003656344e5d89`; the portable is
+  300,473,132 bytes, SHA-256
+  `8589b3116d1de1f8fa0c3e4158481fe6ae7b5d4eabe4d78aacebbcf6375004a9`. Both are recorded in
+  [`releases/1.7.0.json`](../releases/1.7.0.json). The PWA browser acceptance passed: the worker
+  registered, Chrome reported no installability errors, the About install row behaved, Cache
+  Storage held no private URLs, and offline navigation showed the offline page; evidence is
+  `build/pwa-results`. The automated Windows Sandbox gate was attempted twice for 1.7.0. The guest
+  verified the payload and booted the packaged app on PHP 8.5.12, started Suwayomi, the web server,
+  the queue worker and the scheduler, and opened Edge. The host then fell to about 1.2 GB free and
+  the guest stalled before the source probe, so no gate report was produced; the progress is in
+  `build/sandbox-results/progress-attempt-2.txt`. The 1.6.0 gate and the 1.7.0 packaged suite remain
+  the clean-machine and payload evidence. The full manual installer tour was not repeated; the 1.6.0
+  tour remains. It is tagged `v1.7.0` at `b0c7204` and published at
+  https://github.com/graynb25/papyrus/releases/tag/v1.7.0. The uploaded setup, portable, and
+  sidecar were downloaded again and their SHA-256 values match. CI run 47684925284 passed in
+  7m36s on `182cfe6`; release-record CI run 47686849887 passed in 6m41s on `b0c7204`. The production image `ghcr.io/graynb25/papyrus:1.7.0` is published for
+  `linux/amd64` with digest
+  `sha256:6495f3ab821491c8d31012ce626aefbbaf5f2c3f01aaa0a341e379ac8b982764`; `1.7`, `1`, and
+  `latest` point at it. Docker release run 47686896595 built it from the tag, and the tag and
+  digest were read back from GHCR. The GHCR package is public. Staging deployed from `182cfe6`
+  in run 47685847219 and passed its health check.
 - **1.6.0 is published.** It adds Mihon `.tachibk` import
   parity (shelves, bookmarks, last page read, reading days, resume pointers, and extension
   matching), the Docker Compose server deployment, and the late-November security updates. The

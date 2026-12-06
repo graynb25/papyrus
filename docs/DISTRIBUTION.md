@@ -9,8 +9,31 @@ measurement. Where something is a judgement call rather than a fact it says so.
 
 ## Current delivery status, 2026-12-06
 
-The 1.6.0 release is published, tagged `v1.6.0` at `5121555`, and is the current
-release. It adds Mihon `.tachibk` import parity, the Docker Compose server deployment,
+The 1.7.0 release is published, tagged `v1.7.0` at `b0c7204`, and is the current
+release. It adds the installable web app: the manifest, service worker, branded offline page and
+the Install Papyrus row in Settings > About. The service worker caches only public shell assets,
+never authenticated pages, Livewire responses, covers, reader pages or downloads. The installer
+is 258,496,303 bytes with SHA-256
+`707ebeefbbfdc44068586189c3576ea065066e3b010debdada003656344e5d89`; the portable is
+300,473,132 bytes with SHA-256
+`8589b3116d1de1f8fa0c3e4158481fe6ae7b5d4eabe4d78aacebbcf6375004a9`. Both are recorded in
+`releases/1.7.0.json`, and the uploaded setup, portable, and sidecar were downloaded again with
+matching SHA-256 values. The full suite passed 3,240 tests with 57,904 assertions in the checkout
+and again on the packaged PHP 8.5.12 runtime, and the six gates passed. The PWA browser
+acceptance passed. The automated Windows Sandbox gate was attempted twice; the guest verified the
+payload and started the packaged app, but the host ran low on memory before the source probe and no
+report was produced. The 1.6.0 gate and the 1.7.0 packaged suite remain the clean-machine and
+payload evidence. The full manual installer tour was not repeated either; the 1.6.0 tour remains.
+The 1.7.0 portable has not been run on a clean guest; the 1.6.0 C: run remains that evidence.
+Release: https://github.com/graynb25/papyrus/releases/tag/v1.7.0.
+
+The 1.7.0 production container image is published at
+`ghcr.io/graynb25/papyrus:1.7.0` for `linux/amd64`, with `1.7`, `1`, and `latest` aliases. Its
+digest is `sha256:6495f3ab821491c8d31012ce626aefbbaf5f2c3f01aaa0a341e379ac8b982764`. The image was
+built from the `v1.7.0` tag by `docker-release` run 47686896595, and the tag and digest were read
+back from GHCR. The GHCR package is public.
+
+The 1.6.0 release is published, tagged `v1.6.0` at `5121555`, and precedes it. It adds Mihon `.tachibk` import parity, the Docker Compose server deployment,
 and the late-November security updates. The installer is 258,370,295 bytes with SHA-256
 `d6c537e3d30a54561ef6dbc0839a71e8f923a2b7044ce0641ef27479e5f051f5`; the portable is
 300,346,519 bytes with SHA-256
@@ -106,7 +129,7 @@ fetched, and page 0 of chapter 1 read through the authenticated proxy as a 175,4
 gate copies `build/install` rather than running the setup executable. macOS and Linux packaging
 below remain proposals, not available downloads.
 
-The 1.5.1 build was not published. 1.5.2 through 1.6.0 were published from the rewritten
+The 1.5.1 build was not published. 1.5.2 through 1.7.0 were published from the rewritten
 tree. See [RELEASE-STATUS.md](RELEASE-STATUS.md).
 
 The 1.5.2 and later installers are unsigned. The only signing material is a self-signed

@@ -1,13 +1,24 @@
 # Packaging Papyrus for Windows
 
-> **Release status (2026-12-06).** 1.6.0 is published, tagged `v1.6.0`, with every
-> automated gate check passing and the real setup install and Mihon import evidence. See [RELEASE-STATUS.md](RELEASE-STATUS.md).
+> **Release status (2026-12-06).** 1.7.0 is published, tagged `v1.7.0`, with the packaged
+> suite and PWA browser acceptance. The 1.6.0 automated gate and manual install evidence
+> remain the clean-guest evidence. See [RELEASE-STATUS.md](RELEASE-STATUS.md).
 
-Status: **the 1.6.0 Windows installer builds.** Its build, hashes, automated gate, manual
-install and import evidence, and the 1.6.0 portable C: clean-guest run are recorded in
-[RELEASE-STATUS.md](RELEASE-STATUS.md). The 1.6.0 portable D: run remains the 1.5.6
-evidence. The paragraphs that follow record the 1.5.0 and 1.5.1 work that got the packaging
-layer here.
+Status: **the 1.7.0 Windows installer builds.** Its build, hashes, packaged suite and PWA
+browser acceptance are recorded in [RELEASE-STATUS.md](RELEASE-STATUS.md). The 1.7.0
+automated Windows Sandbox gate was attempted twice; the guest verified the payload and started
+the packaged app, but the host ran low on memory before the source probe and no report was
+produced. The 1.6.0 gate and the 1.7.0 packaged suite remain the clean-machine and payload
+evidence. The 1.7.0 portable C: clean-guest run was not repeated; the 1.6.0 C: run remains
+that evidence. The paragraphs that follow record the 1.5.0 and 1.5.1 work that got the
+packaging layer here.
+
+The 1.7.0 build ran on 2026-12-06 from `182cfe6`: 10,569 files, 132 licence texts, installer
+258,496,303 bytes with SHA-256
+`707ebeefbbfdc44068586189c3576ea065066e3b010debdada003656344e5d89`, and portable
+300,473,132 bytes with SHA-256
+`8589b3116d1de1f8fa0c3e4158481fe6ae7b5d4eabe4d78aacebbcf6375004a9`. The packaged suite
+passed 3,240 tests with 57,904 assertions on PHP 8.5.12.
 
 The 1.5.0 install tree passed the Windows Sandbox gate on run 19 with a real Windows source read,
 and the rebuilt 1.5.0 installer passed the manual sandbox on 2026-10-27, including the shortcut

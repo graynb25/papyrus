@@ -11,6 +11,20 @@
     "toolchain": {
         "inno_setup": "6.7.3"
     },
+    "container": {
+        "image": "ghcr.io/graynb25/papyrus",
+        "tags": [
+            "1.7.0",
+            "1.7",
+            "1",
+            "latest"
+        ],
+        "digest": "sha256:6495f3ab821491c8d31012ce626aefbbaf5f2c3f01aaa0a341e379ac8b982764",
+        "platform": "linux/amd64",
+        "commit": "b0c7204",
+        "built": "2026-12-06T18:43:26Z",
+        "workflow_run": "https://github.com/graynb25/papyrus/actions/runs/47686896595"
+    },
     "artifacts": [
         {
             "file": "Papyrus-1.7.0-portable.zip",

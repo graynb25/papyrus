@@ -60,7 +60,9 @@ implemented.
 
 **Release status.** 1.7.0 is the current release, published on 2026-12-06. It adds the
 installable web app: a manifest, a service worker, a branded offline page, and an Install
-Papyrus row in Settings > About. 1.6.0 added Mihon `.tachibk` import parity: shelves,
+Papyrus row in Settings > About. The 1.7.0 server image is published at
+`ghcr.io/graynb25/papyrus:1.7.0` with `1.7`, `1`, and `latest` aliases, for `linux/amd64`.
+1.6.0 added Mihon `.tachibk` import parity: shelves,
 bookmarks, the last page read, reading days, resume pointers, and extension matching, plus the
 Docker Compose server deployment and the late-November security updates. 1.5.9 added the
 immediate extension-update refresh and `Update all`; 1.5.8 was the visual pass over the landing,
@@ -859,7 +861,7 @@ something to monetise.
 | **[CHANGELOG.md](CHANGELOG.md)** | Every user-visible change, with the commit that made it |
 | [changelog-simple.md](changelog-simple.md) | The same release notes for a reader rather than a developer |
 | [docs/RELEASE-STATUS.md](docs/RELEASE-STATUS.md) | What is published, what is not, and the current release decision |
-| [docs/PORTABLE.md](docs/PORTABLE.md) | Running without installing. The 1.6.0 zip is published with a SHA-256 sidecar; its C: clean-guest run passed on 2026-12-06, and D: remains the 1.5.6 evidence |
+| [docs/PORTABLE.md](docs/PORTABLE.md) | Running without installing. The 1.7.0 zip is published with a SHA-256 sidecar; the 1.6.0 C: clean-guest run remains the evidence, and D: remains 1.5.6 |
 | [docs/DOCKER.md](docs/DOCKER.md) | Running Papyrus and Suwayomi as a Docker Compose stack for a server install |
 | [docs/STAGING.md](docs/STAGING.md) | The staging branch, its container workflow, the deploy webhook, and rollback |
 | [docs/PWA.md](docs/PWA.md) | Installing the server install as an app, what the service worker caches, and what it refuses to cache |
