@@ -28,8 +28,10 @@ Updated 2026-12-06.
   `linux/amd64` with digest
   `sha256:6495f3ab821491c8d31012ce626aefbbaf5f2c3f01aaa0a341e379ac8b982764`; `1.7`, `1`, and
   `latest` point at it. Docker release run 47686896595 built it from the tag, and the tag and
-  digest were read back from GHCR. The GHCR package is public. Staging deployed from `182cfe6`
-  in run 47685847219 and passed its health check.
+  digest were read back from GHCR. The GHCR package is public. Staging first deployed from
+  `182cfe6` in run 47685847219 and passed its health check. It was later fast-forwarded to
+  `540db79` in run 47717943570, which passed in 1m42s, exercised the upgraded Docker actions,
+  and reported `Healthy after 1s` for the `staging-540db79` image.
 - **1.6.0 is published.** It adds Mihon `.tachibk` import
   parity (shelves, bookmarks, last page read, reading days, resume pointers, and extension
   matching), the Docker Compose server deployment, and the late-November security updates. The
