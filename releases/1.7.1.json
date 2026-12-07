@@ -1,0 +1,28 @@
+{
+    "version": "1.7.1",
+    "released": "2026-12-07T18:27:41+00:00",
+    "commit": "9f3ec8b",
+    "requires": {
+        "suwayomi": ">=2.4.0",
+        "jvm": ">=25.0.5"
+    },
+    "signed": false,
+    "signature": null,
+    "toolchain": {
+        "inno_setup": "6.7.3"
+    },
+    "artifacts": [
+        {
+            "file": "Papyrus-1.7.1-portable.zip",
+            "sha256": "69c3f0cb75821fdcf93a850bf565ea26d3d5bf784140bb5c4e0376592af0d55e",
+            "size": 300691352,
+            "commit": "9f3ec8b"
+        },
+        {
+            "file": "Papyrus-1.7.1-setup.exe",
+            "sha256": "47343365fca2a59c9c1ec9c01abdc215c85011eb41098913c67d13ae7ac153b0",
+            "size": 258695002,
+            "commit": "9f3ec8b"
+        }
+    ]
+}
