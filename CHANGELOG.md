@@ -21,6 +21,18 @@ checkable: each carries the commit that made the change.
 
 ---
 
+## 1.7.1 - 2026-12-07
+
+A security release, with the reactivity work merged after 1.7.0.
+
+### Added
+
+**Series toggles respond immediately.** Star ratings, chapter read/unread, add to library, favourite and read later now update on click instead of waiting for the Livewire round-trip. The server remains authoritative and a failed request rolls the interface back. Background progress blocks poll only while they are visible. `bf460be`
+
+### Fixed
+
+**The passkey certificate stack is updated.** `spomky-labs/cbor-php` 3.5.0, `spomky-labs/pki-framework` 1.6.4 and `web-auth/webauthn-lib` 5.3.18 close 14 advisories reported on 2026-12-04 and 2026-12-05. `d32b069`
+
 ## 1.7.0 - 2026-12-06
 
 An installable web app release.

@@ -58,11 +58,11 @@ source management,
 health, downloads, migration between sources, the series page, the reader and settings are
 implemented.
 
-**Release status.** 1.7.0 is the current release, published on 2026-12-06. It adds the
-installable web app: a manifest, a service worker, a branded offline page, and an Install
-Papyrus row in Settings > About. The 1.7.0 server image is published at
-`ghcr.io/graynb25/papyrus:1.7.0` with `1.7`, `1`, and `latest` aliases, for `linux/amd64`.
-1.6.0 added Mihon `.tachibk` import parity: shelves,
+**Release status.** 1.7.1 is the current release, published on 2026-12-07. It updates the
+passkey certificate stack to close the December security advisories and makes series toggles
+respond immediately. 1.7.0 added the installable web app: a manifest, a service worker, a
+branded offline page, and an Install Papyrus row in Settings > About. 1.6.0 added Mihon
+`.tachibk` import parity: shelves,
 bookmarks, the last page read, reading days, resume pointers, and extension matching, plus the
 Docker Compose server deployment and the late-November security updates. 1.5.9 added the
 immediate extension-update refresh and `Update all`; 1.5.8 was the visual pass over the landing,
