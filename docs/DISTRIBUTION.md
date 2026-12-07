@@ -20,11 +20,14 @@ is 258,496,303 bytes with SHA-256
 `releases/1.7.0.json`, and the uploaded setup, portable, and sidecar were downloaded again with
 matching SHA-256 values. The full suite passed 3,240 tests with 57,904 assertions in the checkout
 and again on the packaged PHP 8.5.12 runtime, and the six gates passed. The PWA browser
-acceptance passed. The automated Windows Sandbox gate was attempted twice; the guest verified the
-payload and started the packaged app, but the host ran low on memory before the source probe and no
-report was produced. The 1.6.0 gate and the 1.7.0 packaged suite remain the clean-machine and
-payload evidence. The full manual installer tour was not repeated either; the 1.6.0 tour remains.
-The 1.7.0 portable has not been run on a clean guest; the 1.6.0 C: run remains that evidence.
+acceptance passed. The automated Windows Sandbox gate passed every check on 2026-12-06: 89 checks,
+0 failures, `PASS, every check held`, including a real source page read through the app proxy (200
+`image/webp`, 175,432 bytes, SHA-256
+`9996ffbb9d1fadac23357e56c611f93b1c07e980737592baa0658bf567574e6e`). The report and screenshot
+are under `build/sandbox-results/`. The gate copies `build/install` and starts it through the reader
+shortcut; it does not run the setup executable. The full manual installer tour was not repeated
+either; the 1.6.0 tour remains. The 1.7.0 portable has not been run on a clean guest; the 1.6.0 C:
+run remains that evidence.
 Release: https://github.com/graynb25/papyrus/releases/tag/v1.7.0.
 
 The 1.7.0 production container image is published at

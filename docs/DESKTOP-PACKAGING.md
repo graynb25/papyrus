@@ -1,17 +1,17 @@
 # Packaging Papyrus for Windows
 
 > **Release status (2026-12-06).** 1.7.0 is published, tagged `v1.7.0`, with the packaged
-> suite and PWA browser acceptance. The 1.6.0 automated gate and manual install evidence
-> remain the clean-guest evidence. See [RELEASE-STATUS.md](RELEASE-STATUS.md).
+> suite, PWA browser acceptance and a passing 1.7.0 automated gate. The 1.6.0 manual
+> install evidence remains the installer tour. See [RELEASE-STATUS.md](RELEASE-STATUS.md).
 
-Status: **the 1.7.0 Windows installer builds.** Its build, hashes, packaged suite and PWA
-browser acceptance are recorded in [RELEASE-STATUS.md](RELEASE-STATUS.md). The 1.7.0
-automated Windows Sandbox gate was attempted twice; the guest verified the payload and started
-the packaged app, but the host ran low on memory before the source probe and no report was
-produced. The 1.6.0 gate and the 1.7.0 packaged suite remain the clean-machine and payload
-evidence. The 1.7.0 portable C: clean-guest run was not repeated; the 1.6.0 C: run remains
-that evidence. The paragraphs that follow record the 1.5.0 and 1.5.1 work that got the
-packaging layer here.
+Status: **the 1.7.0 Windows installer builds.** Its build, hashes, packaged suite, PWA
+browser acceptance and automated gate are recorded in [RELEASE-STATUS.md](RELEASE-STATUS.md).
+The 1.7.0 gate passed every check on 2026-12-06, including a real source page read through the
+app proxy. The gate copies `build/install` and starts it through the reader shortcut; it does not
+run the setup executable. The full manual installer tour was not repeated; the 1.6.0 tour
+remains. The 1.7.0 portable C: clean-guest run was not repeated; the 1.6.0 C: run remains that
+evidence. The paragraphs that follow record the 1.5.0 and 1.5.1 work that got the packaging
+layer here.
 
 The 1.7.0 build ran on 2026-12-06 from `182cfe6`: 10,569 files, 132 licence texts, installer
 258,496,303 bytes with SHA-256

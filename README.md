@@ -795,7 +795,7 @@ trusting the clock; three ways of running it wrong fail with no output at all, a
 in [`build/sandbox/papyrus.wsb`](build/sandbox/papyrus.wsb).
 [`docs/DESKTOP-PACKAGING.md`](docs/DESKTOP-PACKAGING.md) lists what it asserts and what it found.
 
-**Current state, 2026-12-06:** the gate passed every check on the 1.6.0 build, including
+**Current state, 2026-12-06:** the gate passed every check on the 1.7.0 build, including
 registration, the sources page, MangaTaro, One Piece, a real chapter page, diagnostics, HTTPS,
 and a clean stop. The gate writes its report and screenshot under
 `build/sandbox-results/`. The gate copies

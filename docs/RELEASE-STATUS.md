@@ -15,13 +15,15 @@ Updated 2026-12-06.
   [`releases/1.7.0.json`](../releases/1.7.0.json). The PWA browser acceptance passed: the worker
   registered, Chrome reported no installability errors, the About install row behaved, Cache
   Storage held no private URLs, and offline navigation showed the offline page; evidence is
-  `build/pwa-results`. The automated Windows Sandbox gate was attempted twice for 1.7.0. The guest
-  verified the payload and booted the packaged app on PHP 8.5.12, started Suwayomi, the web server,
-  the queue worker and the scheduler, and opened Edge. The host then fell to about 1.2 GB free and
-  the guest stalled before the source probe, so no gate report was produced; the progress is in
-  `build/sandbox-results/progress-attempt-2.txt`. The 1.6.0 gate and the 1.7.0 packaged suite remain
-  the clean-machine and payload evidence. The full manual installer tour was not repeated; the 1.6.0
-  tour remains. It is tagged `v1.7.0` at `b0c7204` and published at
+  `build/pwa-results`. The automated Windows Sandbox gate passed every check on 2026-12-06: 89
+  checks, 0 failures, `PASS, every check held`. The guest booted the packaged app on PHP 8.5.12,
+  started Suwayomi, the web server, the queue worker and the scheduler, opened Edge, registered a
+  reader, read a real source page through the app proxy (200 `image/webp`, 175,432 bytes, SHA-256
+  `9996ffbb9d1fadac23357e56c611f93b1c07e980737592baa0658bf567574e6e`), and stopped cleanly. The
+  report is `build/sandbox-results/sandbox-report.txt` and the screenshot is
+  `build/sandbox-results/screen-after-start.png`. The gate copies `build/install` and starts it
+  through the reader shortcut; it does not run the setup executable. The full manual installer tour
+  was not repeated; the 1.6.0 tour remains. It is tagged `v1.7.0` at `b0c7204` and published at
   https://github.com/graynb25/papyrus/releases/tag/v1.7.0. The uploaded setup, portable, and
   sidecar were downloaded again and their SHA-256 values match. CI run 47684925284 passed in
   7m36s on `182cfe6`; release-record CI run 47686849887 passed in 6m41s on `b0c7204`. The production image `ghcr.io/graynb25/papyrus:1.7.0` is published for
