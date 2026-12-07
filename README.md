@@ -865,6 +865,7 @@ something to monetise.
 | [changelog-simple.md](changelog-simple.md) | The same release notes for a reader rather than a developer |
 | [docs/RELEASE-STATUS.md](docs/RELEASE-STATUS.md) | What is published, what is not, and the current release decision |
 | [docs/PORTABLE.md](docs/PORTABLE.md) | Running without installing. The 1.7.1 zip is published with a SHA-256 sidecar; its C: and D: clean-guest runs passed on 2026-12-07 |
+| [docs/TRANSLATING.md](docs/TRANSLATING.md) | How community translations are proposed, reviewed, validated, released and rolled back |
 | [docs/DOCKER.md](docs/DOCKER.md) | Running Papyrus and Suwayomi as a Docker Compose stack for a server install |
 | [docs/STAGING.md](docs/STAGING.md) | The staging branch, its container workflow, the deploy webhook, and rollback |
 | [docs/PWA.md](docs/PWA.md) | Installing the server install as an app, what the service worker caches, and what it refuses to cache |

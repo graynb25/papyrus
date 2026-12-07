@@ -5,6 +5,10 @@ English is the source language. Spanish (`es`), French (`fr`), and Brazilian Por
 review has been completed, but no native speaker has reviewed them, and they must not be
 described as native-reviewed.
 
+> **Contributing a translation?** Read
+> [`docs/TRANSLATING.md`](../docs/TRANSLATING.md). Community contributions are not open
+> until the Phase 1 checker and glossary exist.
+
 ## Layout
 
 - `lang/{locale}.json` is the sentence catalog. Its keys are the English source sentences.
