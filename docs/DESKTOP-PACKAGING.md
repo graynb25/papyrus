@@ -1,16 +1,18 @@
 # Packaging Papyrus for Windows
 
 > **Release status (2026-12-07).** 1.7.1 is published, tagged `v1.7.1`, with the packaged
-> suite and a passing 1.7.1 automated gate. The 1.6.0 manual install evidence remains the
-> installer tour. See [RELEASE-STATUS.md](RELEASE-STATUS.md).
+> suite, a passing 1.7.1 automated gate and a passing manual installer tour. See
+> [RELEASE-STATUS.md](RELEASE-STATUS.md).
 
 Status: **the 1.7.1 Windows installer builds.** Its build, hashes, packaged suite and automated
 gate are recorded in [RELEASE-STATUS.md](RELEASE-STATUS.md). The 1.7.1 gate passed every check on
 2026-12-07, including a real source page read through the app proxy. The portable C: and D:
 clean-guest runs also passed. The gate copies `build/install` and starts it through the reader
-shortcut; it does not run the setup executable. The full manual installer tour was not repeated;
-the 1.6.0 tour remains. The paragraphs that follow record the 1.5.0 and 1.5.1 work that got the
-packaging layer here.
+shortcut; it does not run the setup executable. The full manual installer tour passed on
+2026-12-07 in `build/manual-sandbox-results/session-20261207-142846`; the real setup installed, a
+reader registered, the source and extension worked, a real chapter page opened, and the nine-step
+tour reached Done. The installer is unsigned. The paragraphs that follow record the 1.5.0 and
+1.5.1 work that got the packaging layer here.
 
 The 1.7.1 build ran on 2026-12-07 from `9f3ec8b`: 10,671 files, 132 licence texts, installer
 258,695,002 bytes with SHA-256

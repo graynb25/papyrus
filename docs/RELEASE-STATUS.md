@@ -16,8 +16,10 @@ Updated 2026-12-07.
   were downloaded again with matching hashes. The automated Windows Sandbox gate passed every
   check on 2026-12-07: 89 checks, 0 failures, `PASS, every check held`, including a real source page
   read through the app proxy. The portable C: and D: clean-guest runs passed; D: reported
-  `separate_volume=True`. The full manual installer tour was not repeated; the 1.6.0 tour remains.
-  It is tagged `v1.7.1` at `e017d0b` and published at
+  `separate_volume=True`. The full manual installer tour passed on 2026-12-07 in
+  `build/manual-sandbox-results/session-20261207-142846`: the real setup installed, a reader
+  registered, the source and extension worked, a real chapter page opened, and the nine-step tour
+  reached Done. The installer is unsigned. It is tagged `v1.7.1` at `e017d0b` and published at
   https://github.com/graynb25/papyrus/releases/tag/v1.7.1. Main CI run 47898449318 passed in 7m48s.
   The production image `ghcr.io/graynb25/papyrus:1.7.1` is published for `linux/amd64` with digest
   `sha256:97ba918de6e3763dc245e5bf5e766e8a9ec95dccbe63478e81a85cddcd5173c1`; `1.7`, `1`, and

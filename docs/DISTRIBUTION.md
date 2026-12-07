@@ -22,8 +22,10 @@ matching SHA-256 values. The full suite passed 3,243 tests with 57,910 assertion
 and again on the packaged PHP 8.5.12 runtime, and the six gates passed. The automated Windows
 Sandbox gate passed every check on 2026-12-07: 89 checks, 0 failures, `PASS, every check held`,
 including a real source page read through the app proxy. The portable C: and D: clean-guest runs
-passed; the D: layout reported `separate_volume=True`. The full manual installer tour was not
-repeated either; the 1.6.0 tour remains.
+passed; the D: layout reported `separate_volume=True`. The full manual installer tour passed on
+2026-12-07 in `build/manual-sandbox-results/session-20261207-142846`: the real setup installed, a
+reader registered, the source and extension worked, a real chapter page opened, and the nine-step
+tour reached Done. The installer is unsigned.
 Release: https://github.com/graynb25/papyrus/releases/tag/v1.7.1.
 
 The 1.7.1 production container image is published at

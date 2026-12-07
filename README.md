@@ -803,10 +803,10 @@ and a clean stop. The portable C: and D: clean-guest runs also passed. The gate 
 and screenshot under
 `build/sandbox-results/`. The gate copies
 `build/install` and starts it through the reader shortcut; it does not run the
-setup executable. The separate manual run installed the real 1.6.0 setup on a clean guest and
-registered a reader; the clean Mihon fixture was processed through the documented
-`import:run` path, landing all three shelves and filing five series under missing sources. The
-session is `build/manual-sandbox-results/session-20261205-233309`.
+setup executable. The separate manual installer run passed on 2026-12-07 in
+`build/manual-sandbox-results/session-20261207-142846`: the real 1.7.1 setup installed, a reader
+registered, the source and extension worked, a real chapter page opened, and the nine-step tour
+reached Done. The installer is unsigned.
 
 **Historical detail, 1.5.6, 2026-11-05:** the gate passed all 89 checks on that build, started
 the install through the reader shortcut, created the first account, rendered `/sources`, added
