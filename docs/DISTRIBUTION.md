@@ -7,34 +7,33 @@ promised.
 Everything here is based on what was measured on this machine, and each finding names the
 measurement. Where something is a judgement call rather than a fact it says so.
 
-## Current delivery status, 2026-12-06
+## Current delivery status, 2026-12-07
 
-The 1.7.0 release is published, tagged `v1.7.0` at `b0c7204`, and is the current
-release. It adds the installable web app: the manifest, service worker, branded offline page and
-the Install Papyrus row in Settings > About. The service worker caches only public shell assets,
-never authenticated pages, Livewire responses, covers, reader pages or downloads. The installer
-is 258,496,303 bytes with SHA-256
-`707ebeefbbfdc44068586189c3576ea065066e3b010debdada003656344e5d89`; the portable is
-300,473,132 bytes with SHA-256
-`8589b3116d1de1f8fa0c3e4158481fe6ae7b5d4eabe4d78aacebbcf6375004a9`. Both are recorded in
-`releases/1.7.0.json`, and the uploaded setup, portable, and sidecar were downloaded again with
-matching SHA-256 values. The full suite passed 3,240 tests with 57,904 assertions in the checkout
-and again on the packaged PHP 8.5.12 runtime, and the six gates passed. The PWA browser
-acceptance passed. The automated Windows Sandbox gate passed every check on 2026-12-06: 89 checks,
-0 failures, `PASS, every check held`, including a real source page read through the app proxy (200
-`image/webp`, 175,432 bytes, SHA-256
-`9996ffbb9d1fadac23357e56c611f93b1c07e980737592baa0658bf567574e6e`). The report and screenshot
-are under `build/sandbox-results/`. The gate copies `build/install` and starts it through the reader
-shortcut; it does not run the setup executable. The full manual installer tour was not repeated
-either; the 1.6.0 tour remains. The 1.7.0 portable has not been run on a clean guest; the 1.6.0 C:
-run remains that evidence.
-Release: https://github.com/graynb25/papyrus/releases/tag/v1.7.0.
+The 1.7.1 security release is published, tagged `v1.7.1` at `e017d0b`, and is the current
+release. It updates the passkey certificate stack to `spomky-labs/cbor-php` 3.5.0,
+`spomky-labs/pki-framework` 1.6.4 and `web-auth/webauthn-lib` 5.3.18, closing 14 December
+advisories, and includes the instant series controls merged after 1.7.0. The installer is
+258,695,002 bytes with SHA-256
+`47343365fca2a59c9c1ec9c01abdc215c85011eb41098913c67d13ae7ac153b0`; the portable is
+300,691,352 bytes with SHA-256
+`69c3f0cb75821fdcf93a850bf565ea26d3d5bf784140bb5c4e0376592af0d55e`. Both are recorded in
+`releases/1.7.1.json`, and the uploaded setup, portable, and sidecar were downloaded again with
+matching SHA-256 values. The full suite passed 3,243 tests with 57,910 assertions in the checkout
+and again on the packaged PHP 8.5.12 runtime, and the six gates passed. The automated Windows
+Sandbox gate passed every check on 2026-12-07: 89 checks, 0 failures, `PASS, every check held`,
+including a real source page read through the app proxy. The portable C: and D: clean-guest runs
+passed; the D: layout reported `separate_volume=True`. The full manual installer tour was not
+repeated either; the 1.6.0 tour remains.
+Release: https://github.com/graynb25/papyrus/releases/tag/v1.7.1.
 
-The 1.7.0 production container image is published at
-`ghcr.io/graynb25/papyrus:1.7.0` for `linux/amd64`, with `1.7`, `1`, and `latest` aliases. Its
-digest is `sha256:6495f3ab821491c8d31012ce626aefbbaf5f2c3f01aaa0a341e379ac8b982764`. The image was
-built from the `v1.7.0` tag by `docker-release` run 47686896595, and the tag and digest were read
-back from GHCR. The GHCR package is public.
+The 1.7.1 production container image is published at
+`ghcr.io/graynb25/papyrus:1.7.1` for `linux/amd64`, with `1.7`, `1`, and `latest` aliases. Its
+digest is `sha256:97ba918de6e3763dc245e5bf5e766e8a9ec95dccbe63478e81a85cddcd5173c1`. The image was
+built from the `v1.7.1` tag by `docker-release` run 47898640791, and the tags and digest were read
+back from GHCR. Staging was deployed from `e017d0b` in run 47898740601 and reported
+`Healthy after 1s`; its image digest is
+`sha256:896535c62dd312337ab7523f46107fb925aefbbb2306fe2450f0db7c93d58f9d`. The GHCR package is
+public.
 
 The 1.6.0 release is published, tagged `v1.6.0` at `5121555`, and precedes it. It adds Mihon `.tachibk` import parity, the Docker Compose server deployment,
 and the late-November security updates. The installer is 258,370,295 bytes with SHA-256
@@ -132,7 +131,7 @@ fetched, and page 0 of chapter 1 read through the authenticated proxy as a 175,4
 gate copies `build/install` rather than running the setup executable. macOS and Linux packaging
 below remain proposals, not available downloads.
 
-The 1.5.1 build was not published. 1.5.2 through 1.7.0 were published from the rewritten
+The 1.5.1 build was not published. 1.5.2 through 1.7.1 were published from the rewritten
 tree. See [RELEASE-STATUS.md](RELEASE-STATUS.md).
 
 The 1.5.2 and later installers are unsigned. The only signing material is a self-signed

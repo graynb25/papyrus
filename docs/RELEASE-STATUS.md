@@ -1,7 +1,30 @@
 ﻿# Release status
 
-Updated 2026-12-06.
+Updated 2026-12-07.
 
+- **1.7.1 is published.** It is a security release: the passkey certificate stack is updated to
+  `spomky-labs/cbor-php` 3.5.0, `spomky-labs/pki-framework` 1.6.4 and `web-auth/webauthn-lib`
+  5.3.18, closing 14 December advisories, and it includes the instant series controls merged
+  after 1.7.0. The full suite passed 3,243 tests with 57,910 assertions in the checkout and again
+  on the packaged PHP 8.5.12 runtime; the six gates and both lock audits passed. The packaged build
+  holds 10,671 files with 132 licence texts and boots Laravel 13.45.0 on PHP 8.5.12. The installer
+  is 258,695,002 bytes, SHA-256
+  `47343365fca2a59c9c1ec9c01abdc215c85011eb41098913c67d13ae7ac153b0`; the portable is
+  300,691,352 bytes, SHA-256
+  `69c3f0cb75821fdcf93a850bf565ea26d3d5bf784140bb5c4e0376592af0d55e`. Both are recorded in
+  [`releases/1.7.1.json`](../releases/1.7.1.json), and the uploaded setup, portable and sidecar
+  were downloaded again with matching hashes. The automated Windows Sandbox gate passed every
+  check on 2026-12-07: 89 checks, 0 failures, `PASS, every check held`, including a real source page
+  read through the app proxy. The portable C: and D: clean-guest runs passed; D: reported
+  `separate_volume=True`. The full manual installer tour was not repeated; the 1.6.0 tour remains.
+  It is tagged `v1.7.1` at `e017d0b` and published at
+  https://github.com/graynb25/papyrus/releases/tag/v1.7.1. Main CI run 47898449318 passed in 7m48s.
+  The production image `ghcr.io/graynb25/papyrus:1.7.1` is published for `linux/amd64` with digest
+  `sha256:97ba918de6e3763dc245e5bf5e766e8a9ec95dccbe63478e81a85cddcd5173c1`; `1.7`, `1`, and
+  `latest` point at it. Docker release run 47898640791 built it from the tag in 1m9s, and the tags
+  and digest were read back from GHCR. Staging was deployed from `e017d0b` in run 47898740601 and
+  reported `Healthy after 1s`; its image digest is
+  `sha256:896535c62dd312337ab7523f46107fb925aefbbb2306fe2450f0db7c93d58f9d`.
 - **1.7.0 is published.** It adds the installable web app: a manifest, a service worker, a
   branded offline page, and an Install Papyrus row in Settings > About. The service worker caches
   only public shell assets and never authenticated pages, Livewire responses, covers, reader

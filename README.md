@@ -60,9 +60,11 @@ implemented.
 
 **Release status.** 1.7.1 is the current release, published on 2026-12-07. It updates the
 passkey certificate stack to close the December security advisories and makes series toggles
-respond immediately. 1.7.0 added the installable web app: a manifest, a service worker, a
-branded offline page, and an Install Papyrus row in Settings > About. 1.6.0 added Mihon
-`.tachibk` import parity: shelves,
+respond immediately. The 1.7.1 server image is published at `ghcr.io/graynb25/papyrus:1.7.1` with
+`1.7`, `1`, and `latest` aliases, for `linux/amd64`, digest
+`sha256:97ba918de6e3763dc245e5bf5e766e8a9ec95dccbe63478e81a85cddcd5173c1`. 1.7.0 added the
+installable web app: a manifest, a service worker, a branded offline page, and an Install Papyrus
+row in Settings > About. 1.6.0 added Mihon `.tachibk` import parity: shelves,
 bookmarks, the last page read, reading days, resume pointers, and extension matching, plus the
 Docker Compose server deployment and the late-November security updates. 1.5.9 added the
 immediate extension-update refresh and `Update all`; 1.5.8 was the visual pass over the landing,
@@ -795,9 +797,10 @@ trusting the clock; three ways of running it wrong fail with no output at all, a
 in [`build/sandbox/papyrus.wsb`](build/sandbox/papyrus.wsb).
 [`docs/DESKTOP-PACKAGING.md`](docs/DESKTOP-PACKAGING.md) lists what it asserts and what it found.
 
-**Current state, 2026-12-06:** the gate passed every check on the 1.7.0 build, including
+**Current state, 2026-12-07:** the gate passed every check on the 1.7.1 build, including
 registration, the sources page, MangaTaro, One Piece, a real chapter page, diagnostics, HTTPS,
-and a clean stop. The gate writes its report and screenshot under
+and a clean stop. The portable C: and D: clean-guest runs also passed. The gate writes its report
+and screenshot under
 `build/sandbox-results/`. The gate copies
 `build/install` and starts it through the reader shortcut; it does not run the
 setup executable. The separate manual run installed the real 1.6.0 setup on a clean guest and
@@ -861,7 +864,7 @@ something to monetise.
 | **[CHANGELOG.md](CHANGELOG.md)** | Every user-visible change, with the commit that made it |
 | [changelog-simple.md](changelog-simple.md) | The same release notes for a reader rather than a developer |
 | [docs/RELEASE-STATUS.md](docs/RELEASE-STATUS.md) | What is published, what is not, and the current release decision |
-| [docs/PORTABLE.md](docs/PORTABLE.md) | Running without installing. The 1.7.0 zip is published with a SHA-256 sidecar; the 1.6.0 C: clean-guest run remains the evidence, and D: remains 1.5.6 |
+| [docs/PORTABLE.md](docs/PORTABLE.md) | Running without installing. The 1.7.1 zip is published with a SHA-256 sidecar; its C: and D: clean-guest runs passed on 2026-12-07 |
 | [docs/DOCKER.md](docs/DOCKER.md) | Running Papyrus and Suwayomi as a Docker Compose stack for a server install |
 | [docs/STAGING.md](docs/STAGING.md) | The staging branch, its container workflow, the deploy webhook, and rollback |
 | [docs/PWA.md](docs/PWA.md) | Installing the server install as an app, what the service worker caches, and what it refuses to cache |

@@ -1,24 +1,23 @@
 # Packaging Papyrus for Windows
 
-> **Release status (2026-12-06).** 1.7.0 is published, tagged `v1.7.0`, with the packaged
-> suite, PWA browser acceptance and a passing 1.7.0 automated gate. The 1.6.0 manual
-> install evidence remains the installer tour. See [RELEASE-STATUS.md](RELEASE-STATUS.md).
+> **Release status (2026-12-07).** 1.7.1 is published, tagged `v1.7.1`, with the packaged
+> suite and a passing 1.7.1 automated gate. The 1.6.0 manual install evidence remains the
+> installer tour. See [RELEASE-STATUS.md](RELEASE-STATUS.md).
 
-Status: **the 1.7.0 Windows installer builds.** Its build, hashes, packaged suite, PWA
-browser acceptance and automated gate are recorded in [RELEASE-STATUS.md](RELEASE-STATUS.md).
-The 1.7.0 gate passed every check on 2026-12-06, including a real source page read through the
-app proxy. The gate copies `build/install` and starts it through the reader shortcut; it does not
-run the setup executable. The full manual installer tour was not repeated; the 1.6.0 tour
-remains. The 1.7.0 portable C: clean-guest run was not repeated; the 1.6.0 C: run remains that
-evidence. The paragraphs that follow record the 1.5.0 and 1.5.1 work that got the packaging
-layer here.
+Status: **the 1.7.1 Windows installer builds.** Its build, hashes, packaged suite and automated
+gate are recorded in [RELEASE-STATUS.md](RELEASE-STATUS.md). The 1.7.1 gate passed every check on
+2026-12-07, including a real source page read through the app proxy. The portable C: and D:
+clean-guest runs also passed. The gate copies `build/install` and starts it through the reader
+shortcut; it does not run the setup executable. The full manual installer tour was not repeated;
+the 1.6.0 tour remains. The paragraphs that follow record the 1.5.0 and 1.5.1 work that got the
+packaging layer here.
 
-The 1.7.0 build ran on 2026-12-06 from `182cfe6`: 10,569 files, 132 licence texts, installer
-258,496,303 bytes with SHA-256
-`707ebeefbbfdc44068586189c3576ea065066e3b010debdada003656344e5d89`, and portable
-300,473,132 bytes with SHA-256
-`8589b3116d1de1f8fa0c3e4158481fe6ae7b5d4eabe4d78aacebbcf6375004a9`. The packaged suite
-passed 3,240 tests with 57,904 assertions on PHP 8.5.12.
+The 1.7.1 build ran on 2026-12-07 from `9f3ec8b`: 10,671 files, 132 licence texts, installer
+258,695,002 bytes with SHA-256
+`47343365fca2a59c9c1ec9c01abdc215c85011eb41098913c67d13ae7ac153b0`, and portable
+300,691,352 bytes with SHA-256
+`69c3f0cb75821fdcf93a850bf565ea26d3d5bf784140bb5c4e0376592af0d55e`. The packaged suite
+passed 3,243 tests with 57,910 assertions on PHP 8.5.12.
 
 The 1.5.0 install tree passed the Windows Sandbox gate on run 19 with a real Windows source read,
 and the rebuilt 1.5.0 installer passed the manual sandbox on 2026-10-27, including the shortcut

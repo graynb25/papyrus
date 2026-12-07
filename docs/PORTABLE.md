@@ -3,22 +3,33 @@
 The portable shape: a folder you copy anywhere and run. No installer, no registry, no administrator
 rights.
 
-> **Release status (2026-12-06).** 1.7.0 is published, including a portable zip
-> with a SHA-256 sidecar. The 1.7.0 zip was built, content and hash verified, and its
-> uploaded copy was downloaded again with a matching sidecar. It has not been run on a
-> clean guest; the 1.6.0 C: run below remains the clean-machine evidence. See
-> [RELEASE-STATUS.md](RELEASE-STATUS.md).
+> **Release status (2026-12-07).** 1.7.1 is published, including a portable zip with a SHA-256
+> sidecar. The 1.7.1 zip was built, content and hash verified, and its uploaded copy was
+> downloaded again with a matching sidecar. It passed clean C: and D: guest runs on 2026-12-07.
+> See [RELEASE-STATUS.md](RELEASE-STATUS.md).
 
 ---
 
-## 1.7.0 build status
+## 1.7.1 build status
 
-The 1.7.0 zip was built from `182cfe6` at 300,473,132 bytes with 10,570 entries and SHA-256
-`8589b3116d1de1f8fa0c3e4158481fe6ae7b5d4eabe4d78aacebbcf6375004a9`. The portable builder
+The 1.7.1 zip was built from `9f3ec8b` at 300,691,352 bytes with 10,672 entries and SHA-256
+`69c3f0cb75821fdcf93a850bf565ea26d3d5bf784140bb5c4e0376592af0d55e`. The portable builder
 verified the install tree, and the uploaded copy was downloaded again with a matching SHA-256.
-It has not been run on a clean guest; the 1.6.0 C: run below remains that evidence.
 
-## Clean-machine evidence: 1.6.0 C: run passed
+## Clean-machine evidence: 1.7.1 C: and D: passed
+
+The 1.7.1 zip was run on fresh Windows Sandbox guests on 2026-12-07. C: used
+`C:\Papyrus Portable\Papyrus`, a path with a space; D: used a VHD-backed second volume at
+`D:\Papyrus`. Both guests verified the archive against the host hash, extracted it, started the
+portable launcher, registered a reader, installed the extension, read a real chapter page, and
+passed the layout check. C: kept its data beside the program folder with no install, Start Menu or
+uninstall entry. D: reported `separate_volume=True`, data beside the program folder at
+`D:\papyrus-data`, and no install entry. The sessions are
+`build/portable-sandbox-results/session-20261207-134958-c` and
+`build/portable-sandbox-results/session-20261207-135939-d`. This is manual acceptance evidence,
+not a gate pass.
+
+## Prior evidence: 1.6.0 C: run passed
 
 The 1.6.0 portable zip was run on a clean Windows Sandbox guest on 2026-12-06 from
 `C:\Papyrus Portable\Papyrus`, a path with a space. The guest verified the archive against the
@@ -68,9 +79,9 @@ What is true today:
 | | |
 | --- | --- |
 | The data location rule | implemented and tested |
-| The 1.7.0 archive builder | built and content/hash verified on 2026-12-06; the uploaded copy was re-downloaded with a matching SHA-256 |
-| An archive anyone can download | **yes, 1.7.0 with a SHA-256 sidecar** |
-| A clean first launch with source reading | **1.6.0 passed on C: on 2026-12-06; D: remains 1.5.6; 1.7.0 and 1.5.7 through 1.5.9 clean-machine not repeated** |
+| The 1.7.1 archive builder | built and content/hash verified on 2026-12-07; the uploaded copy was re-downloaded with a matching SHA-256 |
+| An archive anyone can download | **yes, 1.7.1 with a SHA-256 sidecar** |
+| A clean first launch with source reading | **1.7.1 passed on C: and D: on 2026-12-07; 1.5.7 through 1.5.9 clean-machine not repeated** |
 
 The 1.6.0 zip was built from `bf86488` at 300,346,519 bytes with SHA-256
 `c7b6ec90c7cfddd0395dc16e383b7cfcaed85280eb476c47d752fedb569c16d0`. The uploaded copy was

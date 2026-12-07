@@ -36,15 +36,15 @@ Stable releases publish the server image to GitHub Container Registry:
 
 | Tag | Meaning |
 | --- | --- |
-| `ghcr.io/graynb25/papyrus:1.7.0` | the exact 1.7.0 release |
+| `ghcr.io/graynb25/papyrus:1.7.1` | the exact 1.7.1 release |
 | `ghcr.io/graynb25/papyrus:1.7` | the newest 1.7.x release |
 | `ghcr.io/graynb25/papyrus:1` | the newest 1.x release |
 | `ghcr.io/graynb25/papyrus:latest` | the newest stable release |
 
 The exact version is built once from the release tag. The moving tags change only when a
 newer stable release is published. A prerelease publishes only its exact version. Images are
-`linux/amd64`. The 1.7.0 image digest is
-`sha256:6495f3ab821491c8d31012ce626aefbbaf5f2c3f01aaa0a341e379ac8b982764`.
+`linux/amd64`. The 1.7.1 image digest is
+`sha256:97ba918de6e3763dc245e5bf5e766e8a9ec95dccbe63478e81a85cddcd5173c1`.
 
 The release job is [`docker-release.yml`](../.github/workflows/docker-release.yml). It
 refuses a tag that is not on `main` and a tag whose name does not match `VERSION`.
@@ -53,7 +53,7 @@ The GHCR package is public, so no login is needed to pull it. If the package is 
 private, authenticate with a token that can read packages before pulling.
 
 ```bash
-export PAPYRUS_IMAGE=ghcr.io/graynb25/papyrus:1.7.0
+export PAPYRUS_IMAGE=ghcr.io/graynb25/papyrus:1.7.1
 docker compose pull papyrus-web papyrus-worker
 docker compose up -d --no-build
 ```
