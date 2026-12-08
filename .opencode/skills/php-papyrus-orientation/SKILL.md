@@ -16,7 +16,7 @@ Load this skill at the start of any new lead session and before handing work to 
 3. Read the untracked `AGENTS.md` as local operating rules only. Its release details are stale, so verify release state elsewhere.
 4. Read named repo docs as needed: `README.md`, `docs/RELEASE-STATUS.md`, `docs/TRANSLATING.md`, `docs/ENGINEERING-NOTES.md`, `docs/SECURITY.md` and `docs/INSTALL.md`. Use `docs/ENGINEERING-NOTES.md` for subsystem lessons before changing code.
 5. Verify live facts with read-only checks such as `git status`, `git log -1`, `VERSION`, `docs/RELEASE-STATUS.md` and `ROADMAP.md`. Identify the tree and instance the work concerns before touching runtime state.
-6. Only then decide what to do. Do not infer completion from a process start, a test exit code or a commit subject. Read back artifacts, database rows, pages or screenshots.
+6. Read the primary code and docs directly before deciding. Worker summaries are inputs, not a substitute for reading README.md, ROADMAP.md, CHANGELOG.md, docs/RELEASE-STATUS.md, docs/TRANSLATING.md, docs/SECURITY.md, docs/INSTALL.md and the code paths in question. Do not infer completion from a process start, a test exit code or a commit subject. Read back artifacts, database rows, pages or screenshots.
 
 ## 2. Standing rules
 

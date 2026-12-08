@@ -6,6 +6,9 @@ Updated 2026-12-08.
   `l10n:check`, its tests, the composer wiring, the community translation document and the parked
   Spanish Phase 0 closeout. CI run 48114806347 on that head finished with `success` in about seven
   minutes. This is code after the 1.7.1 release; no installer or portable artifact changed.
+- **CI record push 2026-12-08.** The docs-only commit `ecc35f5` was pushed to main and CI run
+  48120898504 finished with `success` on that head in about seven minutes. No product code or
+  artifact changed in that push.
 - **1.7.1 is published.** It is a security release: the passkey certificate stack is updated to
   `spomky-labs/cbor-php` 3.5.0, `spomky-labs/pki-framework` 1.6.4 and `web-auth/webauthn-lib`
   5.3.18, closing 14 December advisories, and it includes the instant series controls merged

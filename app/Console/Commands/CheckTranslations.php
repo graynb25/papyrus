@@ -114,7 +114,9 @@ class CheckTranslations extends Command
 
         foreach ($given as $locale) {
             if (! is_string($locale) || trim($locale) === '') {
-                continue;
+                $this->error('l10n:check: --locale must be a non-empty locale code.');
+
+                return null;
             }
 
             $normalized = Locale::normalize($locale) ?? trim($locale);

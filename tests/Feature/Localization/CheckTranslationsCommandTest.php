@@ -188,11 +188,26 @@ class CheckTranslationsCommandTest extends TestCase
 
         $this->assertSame(1, $exit);
         $this->assertSame(
-            "l10n:check FAIL lang/fr.json [key-order] \"Hello :name\": expected position 2, found position 1\n"
+            "l10n:check FAIL lang/fr.json [key-order] \"Hello :name\": expected after \"Hello\" (position 2), found position 1\n"
             ."l10n:check coverage fr: 6/6 (100%)\n"
             ."l10n:check FAILED: 1 problem(s) in 1 locale(s)\n",
             $output,
         );
+    }
+
+    public function test_key_order_detail_names_a_position_it_can_actually_compare(): void
+    {
+        $this->writeCatalog('es', $this->catalog(['A' => 'Alfa', 'B' => 'Beta', 'C' => 'Gama']));
+        $this->writeCatalog('fr', $this->catalog(['C' => 'Gama', 'B' => 'Bêta', 'A' => 'Alfa']));
+
+        [$exit, $output] = $this->runCheck(['--locale' => ['fr']]);
+
+        $this->assertSame(1, $exit);
+        $this->assertStringContainsString(
+            "l10n:check FAIL lang/fr.json [key-order] \"B\": expected after \"A\" (position 3), found position 2\n",
+            $output,
+        );
+        $this->assertStringNotContainsString('expected position 2, found position 2', $output);
     }
 
     public function test_a_placeholder_mismatch_is_reported(): void
@@ -281,6 +296,19 @@ class CheckTranslationsCommandTest extends TestCase
         );
     }
 
+    public function test_a_trailing_space_before_a_final_newline_is_counted(): void
+    {
+        $this->writePair(['Hello' => 'Hola'], ['Hello' => "Hola \n"]);
+
+        [$exit, $output] = $this->runCheck(['--locale' => ['fr']]);
+
+        $this->assertSame(1, $exit);
+        $this->assertStringContainsString(
+            "l10n:check FAIL lang/fr.json [edge-space-mismatch] \"Hello\": expected 0 leading and 0 trailing space(s), found 0 leading and 1 trailing\n",
+            $output,
+        );
+    }
+
     public function test_an_empty_value_is_reported(): void
     {
         $french = $this->base();
@@ -332,6 +360,33 @@ class CheckTranslationsCommandTest extends TestCase
             ."l10n:check FAILED: 2 problem(s) in 1 locale(s)\n",
             $output,
         );
+    }
+
+    public function test_a_duplicate_key_in_the_spanish_source_is_reported_for_a_single_locale_run(): void
+    {
+        $this->writeCatalog('es', "{\n    \"Hello\": \"Hola\",\n    \"Hello\": \"Otra\"\n}\n");
+        $this->writeCatalog('fr', $this->catalog(['Hello' => 'Bonjour']));
+
+        [$exit, $output] = $this->runCheck(['--locale' => ['fr']]);
+
+        $this->assertSame(1, $exit);
+        $this->assertSame(
+            "l10n:check FAIL lang/es.json [duplicate-key] \"Hello\": the key appears more than once in a JSON object\n"
+            ."l10n:check coverage fr: 1/1 (100%)\n"
+            ."l10n:check FAILED: 1 problem(s) in 1 locale(s)\n",
+            $output,
+        );
+    }
+
+    public function test_a_duplicate_key_in_the_spanish_source_is_reported_once_when_spanish_is_requested(): void
+    {
+        $this->writeCatalog('es', "{\n    \"Hello\": \"Hola\",\n    \"Hello\": \"Otra\"\n}\n");
+
+        [$exit, $output] = $this->runCheck(['--locale' => ['es']]);
+
+        $this->assertSame(1, $exit);
+        $this->assertSame(1, substr_count($output, '[duplicate-key]'));
+        $this->assertStringContainsString('l10n:check FAILED: 1 problem(s) in 1 locale(s)', $output);
     }
 
     public function test_a_bom_is_reported(): void
@@ -565,6 +620,44 @@ class CheckTranslationsCommandTest extends TestCase
         $this->assertStringContainsString('l10n:check FAILED: 4 problem(s) in 1 locale(s)', $output);
     }
 
+    public function test_coverage_compares_the_raw_value_not_the_rounded_display(): void
+    {
+        $this->writeCatalog('es', $this->catalog(['One' => 'Uno', 'Two' => 'Dos', 'Three' => 'Tres']));
+        $this->writeCatalog('fr', $this->catalog(['One' => 'Un', 'Two' => 'Deux']));
+
+        [$exit, $output] = $this->runCheck(['--locale' => ['fr'], '--min-coverage' => '66.7']);
+
+        $this->assertSame(1, $exit);
+        $this->assertStringContainsString(
+            'l10n:check FAIL lang/fr.json [coverage] -: coverage 66.667% is below the required 66.7%',
+            $output,
+        );
+    }
+
+    public function test_coverage_at_1999_of_2000_against_100_is_reported(): void
+    {
+        $spanish = [];
+        $french = [];
+
+        for ($index = 1; $index <= 2000; $index++) {
+            $spanish['Key '.$index] = 'Valor '.$index;
+
+            if ($index <= 1999) {
+                $french['Key '.$index] = 'Valeur '.$index;
+            }
+        }
+
+        $this->writePair($spanish, $french);
+
+        [$exit, $output] = $this->runCheck(['--locale' => ['fr'], '--min-coverage' => '100']);
+
+        $this->assertSame(1, $exit);
+        $this->assertStringContainsString(
+            'l10n:check FAIL lang/fr.json [coverage] -: coverage 99.95% is below the required 100%',
+            $output,
+        );
+    }
+
     public function test_problems_are_collected_in_a_stable_order(): void
     {
         $this->writeCatalog('es', $this->catalog(['Alpha' => 'Alfa', 'Beta :name' => 'Beta :name', 'Gamma' => 'Gama']));
@@ -589,6 +682,16 @@ class CheckTranslationsCommandTest extends TestCase
             ."l10n:check FAILED: 3 problem(s) in 1 locale(s)\n",
             $output,
         );
+    }
+
+    public function test_a_blank_locale_is_invalid_usage(): void
+    {
+        foreach (['', '   '] as $blank) {
+            [$exit, $output] = $this->runCheck(['--locale' => [$blank]]);
+
+            $this->assertSame(2, $exit, 'a blank --locale must be rejected');
+            $this->assertStringContainsString('l10n:check: --locale must be a non-empty locale code.', $output);
+        }
     }
 
     public function test_invalid_usage_exits_two(): void

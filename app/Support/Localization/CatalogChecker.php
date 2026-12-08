@@ -109,14 +109,14 @@ final class CatalogChecker
             $summary = $this->summary($locale, $this->present($catalog ?? [], $source), count($source));
 
             if ($minCoverage !== null && $summary['coverage'] !== null
-                && round($summary['coverage'], 1) < $minCoverage) {
+                && $summary['coverage'] < $minCoverage) {
                 $this->fail(
                     $problems,
                     $locale,
                     $file,
                     'coverage',
                     null,
-                    'coverage '.$this->percent($summary['coverage']).' is below the required '.$this->percent($minCoverage),
+                    'coverage '.$this->percent($summary['coverage'], 3).' is below the required '.$this->percent($minCoverage, 3),
                 );
             }
 
@@ -202,6 +202,18 @@ final class CatalogChecker
             }
 
             return [];
+        }
+
+        /*
+         * A requested Spanish catalog is inspected by its own pass, which
+         * reports duplicates. When it is only loaded for parity, an
+         * unreported duplicate here would be invisible to a single locale
+         * run such as `--locale=fr`.
+         */
+        if (! $reported) {
+            foreach ($this->duplicateKeys($bytes) as $duplicate) {
+                $this->fail($problems, self::SOURCE_LOCALE, 'lang/es.json', 'duplicate-key', $duplicate, 'the key appears more than once in a JSON object');
+            }
         }
 
         $source = [];
@@ -336,22 +348,23 @@ final class CatalogChecker
         /** @var array<int|string, int> $positions */
         $positions = array_flip(array_keys($catalog));
         $last = -1;
-        $expected = 0;
+        $lastKey = null;
 
         foreach (array_keys($source) as $key) {
-            $expected++;
-
             if (! array_key_exists($key, $positions)) {
                 continue;
             }
 
             $actual = $positions[$key];
 
-            if ($actual < $last) {
-                $this->fail($problems, $locale, $file, 'key-order', $key, "expected position {$expected}, found position ".($actual + 1));
+            if ($lastKey !== null && $actual < $last) {
+                $this->fail($problems, $locale, $file, 'key-order', $key, 'expected after '.$this->encodeKey($lastKey).' (position '.($last + 1).'), found position '.($actual + 1));
             }
 
-            $last = max($last, $actual);
+            if ($actual > $last) {
+                $last = $actual;
+                $lastKey = $key;
+            }
         }
     }
 
@@ -644,15 +657,21 @@ final class CatalogChecker
      */
     private function edgeSpaces(string $line): array
     {
-        return [
-            strlen($line) - strlen(ltrim($line, ' ')),
-            strlen($line) - strlen(rtrim($line, ' ')),
-        ];
+        /*
+         * The parity test measures these with `^ *` and ` *$`. PCRE's `$`
+         * also matches before a final newline, so a value ending in a space
+         * and then a newline has one trailing space; rtrim() alone counted
+         * zero. The same expressions keep both signals equal.
+         */
+        preg_match('/^ */', $line, $leading);
+        preg_match('/ *$/', $line, $trailing);
+
+        return [strlen($leading[0] ?? ''), strlen($trailing[0] ?? '')];
     }
 
-    private function percent(float $value): string
+    private function percent(float $value, int $precision = 1): string
     {
-        $formatted = number_format($value, 1, '.', '');
+        $formatted = number_format($value, $precision, '.', '');
 
         return rtrim(rtrim($formatted, '0'), '.').'%';
     }
