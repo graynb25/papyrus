@@ -3,6 +3,10 @@
 > **Status: blocked.** The catalog checker `l10n:check` exists, but community
 > contributions stay closed until an approved glossary and a named native reviewer
 > exist. Until then, treat the current catalogs as AI drafts.
+>
+> Owner decision 2026-12-08: Phase 0 closeout is parked. No approved glossary of
+> terms and no native reviewer handle are available yet, so community contributions
+> stay closed.
 
 This document explains how Papyrus translations are structured, how a community
 translation is proposed, reviewed, validated and released, and what must be built
