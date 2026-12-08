@@ -46,17 +46,14 @@ this is not something to monetise.
 ## Status
 
 Discovery and the read path work in the checkout and have been walked against live Suwayomi.
-The 1.6.0 real setup was run on a clean guest; the installed app launched and registered, and
-the clean Mihon fixture landed all three shelves and filed five series under missing sources
-because their four extensions were not installed. The 1.6.0 automated clean-machine gate passed
-every check on the same build, including a real chapter page. The 1.6.0 portable zip was built,
+The 1.7.1 real setup was run on a clean guest on 2026-12-07; the installed app launched and
+registered, the source and extension worked, and a real chapter page opened. The 1.7.1 automated
+clean-machine gate passed every check on the same build. The 1.7.1 portable zip was built,
 content and hash verified, and its uploaded copy was downloaded again with a matching SHA-256;
-the 1.6.0 C: clean-guest run passed on 2026-12-06 and the D: run remains the 1.5.6 evidence.
-The owner confirmed the imported library running on the homelab on 2026-12-06. Each new build
-must run all of them again; an earlier version's pass is not evidence for a later one. Search,
-source management,
-health, downloads, migration between sources, the series page, the reader and settings are
-implemented.
+the C: and D: clean-guest runs passed on 2026-12-07. The owner confirmed the imported library
+running on the homelab on 2026-12-06. Each new build must run all of them again; an earlier
+version's pass is not evidence for a later one. Search, source management, health, downloads,
+migration between sources, the series page, the reader and settings are implemented.
 
 **Release status.** 1.7.1 is the current release, published on 2026-12-07. It updates the
 passkey certificate stack to close the December security advisories and makes series toggles
@@ -543,7 +540,7 @@ app/AniList/        Title matching, the OAuth flow, progress push and import, pe
 app/Covers/         Reader-supplied cover art, which Suwayomi cannot store
 app/Downloads/      The per-reader ledger against Suwayomi's shared queue
 app/Local/          The local folder source Suwayomi picks up from disk
-app/Jobs/           Ten queued jobs, five of which re-book themselves
+app/Jobs/           Thirteen queued jobs, five of which re-book themselves
 app/Http/           The reader, the cover route, and the image proxy
 app/Models/         Side tables, all user-scoped or all global
 app/Console/        Artisan commands
@@ -751,19 +748,22 @@ sitting silently in a queue tells you nothing.
 
 ```bash
 composer ci:check          # pint, phpstan and the suite: what CI runs
+python ../.tools/suwayomi/check-dashes.py
 python tools/check-machine-detail.py
 python tools/test-check-machine-detail.py
 ```
 
-The last two are local-only and stricter than CI was, so **a local run is stricter than a green tick**.
-PHPStan needs the memory limit, since the default 128M crashes its parallel workers.
+The last three are local-only and stricter than CI was, so **a local run is stricter than a green
+tick**. They are the last three of the six gates; `composer ci:check` runs the first three. PHPStan
+needs the memory limit, since the default 128M crashes its parallel workers.
 
 ## Working on this
 
 Before you change anything: **[CONTRIBUTING.md](CONTRIBUTING.md)** holds the standards this codebase
-is held to, and **[docs/ENGINEERING-NOTES.md](docs/ENGINEERING-NOTES.md)** holds 266 numbered lessons,
-each one a mistake that was actually made here. Grep the notes before solving anything that sounds
-familiar; several of them are about verification that reported a confident wrong answer.
+is held to, and **[docs/ENGINEERING-NOTES.md](docs/ENGINEERING-NOTES.md)** holds more than 330
+numbered lessons, each one a mistake that was actually made here. Grep the notes before solving
+anything that sounds familiar; several of them are about verification that reported a confident
+wrong answer.
 
 Three of those lessons are worth knowing without reading the rest, because they have cost this project
 real time and will cost the next person the same:
@@ -818,7 +818,7 @@ release worktree, session `session-20261105-112810`. The 2026-10-26 run 19 was t
 gate pass; its host policy fix was
 `HKLM\SOFTWARE\Policies\Microsoft\Windows\Sandbox\AllowVGPU` set to DWORD 0.
 
-There is a fifth gate and it is not a command: open the page. Three bugs in this project
+There is also a gate that is not a command: open the page. Three bugs in this project
 passed the whole suite and showed up on the first click.
 
 Tests must not issue a Suwayomi call. `Http::fake()` covers the GraphQL endpoint. Use

@@ -7,7 +7,7 @@ described as native-reviewed.
 
 > **Contributing a translation?** Read
 > [`docs/TRANSLATING.md`](../docs/TRANSLATING.md). Community contributions are not open
-> until the Phase 1 checker and glossary exist.
+> until an approved glossary and a named native reviewer exist.
 
 ## Layout
 
@@ -17,9 +17,9 @@ described as native-reviewed.
   framework groups. They mirror the framework key shape.
 - Every translated catalog must carry exactly the same keys as `lang/es.json`, and every
   framework group must have the same key shape as its Spanish counterpart.
-- The Spanish catalog is the frozen terminology glossary for the French and Brazilian
-  Portuguese drafts. Translate from the English source meaning, not word for word from
-  Spanish.
+- The Spanish catalog is the current terminology reference for the French and Brazilian
+  Portuguese drafts. The approved glossary is still a draft at `lang/glossary/es.md`.
+  Translate from the English source meaning, not word for word from Spanish.
 
 ## Status
 
@@ -42,6 +42,15 @@ described as native-reviewed.
 - The Windows installer offers the same four languages. The packaged launcher follows
   `PAPYRUS_LOCALE`, then the Windows UI language, then English. Its catalogues live in
   `packaging/launcher/lang/`; the batch guard fragments live in `packaging/launcher/lang/cmd/`.
+
+## Review status
+
+| Locale | Code | Status | Reviewer | Reviewed | Coverage | Source commit |
+| --- | --- | --- | --- | --- | --- | --- |
+| Spanish | `es` | AI draft awaiting named native review | to be named | | 100 percent keys | current |
+
+The table is the source of truth for the native-reviewed claim. A locale is not
+native-reviewed until a named reviewer and a date are recorded here.
 
 ## Still English
 

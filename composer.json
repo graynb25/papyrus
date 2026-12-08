@@ -70,10 +70,14 @@
         "types:check": [
             "phpstan analyse"
         ],
+        "l10n:check": [
+            "@php artisan l10n:check"
+        ],
         "test": [
             "@php artisan config:clear --ansi",
             "@lint:check",
             "@types:check",
+            "@l10n:check",
             "@php artisan test --parallel"
         ],
         "post-autoload-dump": [

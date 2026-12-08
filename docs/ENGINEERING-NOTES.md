@@ -1642,12 +1642,15 @@ file that had thirty, so trust the byte scan.
 
 ## 8. Quality gates
 
-All four must pass before work is done, from `papyrus\`:
+All six gates must pass before work is done, from `papyrus\`:
 
 ```bash
 vendor/bin/pint
 vendor/bin/phpstan analyse --no-progress --memory-limit=1G
 php artisan test
+python ..\.tools\suwayomi\check-dashes.py
+python tools\check-machine-detail.py
+python tools\test-check-machine-detail.py
 php artisan view:clear        # after editing any .blade.php, or a stale compiled view lies to you
 ```
 
@@ -1656,11 +1659,11 @@ test. Note that phpstan needs `--memory-limit=1G`, because the default 128M cras
 parallel workers, and that the composer script does **not** pass it, so run phpstan by hand
 when the parallel workers die.
 
-A fifth gate is not a command: **open the page.** Between 194 passing tests and a
+A further gate is not a command: **open the page.** Between 194 passing tests and a
 browser, three separate bugs turned up that the suite could not see, including an
 Alpine error on every button of the source manager. See trap 28.
 
-The reader added a sixth: **a browser that produces frames.** The in-app panel renders
+The reader added another: **a browser that produces frames.** The in-app panel renders
 nothing, so it cannot verify anything driven by the rendering lifecycle, and three of
 the reader's bugs lived exactly there (traps 45 to 47). When the page under test
 depends on scroll, animation or intersection, Playwright is the gate and the panel is
@@ -1668,7 +1671,7 @@ not. When a browser question has consumed two guesses, set `document.title` from
 the suspect function and read it back with a snapshot: one round trip beats an
 argument about what the code must be doing.
 
-Current standing: **1,157 tests**, 2,564 assertions, Pint clean, PHPStan
+Current standing: **3,243 tests**, 57,910 assertions, Pint clean, PHPStan
 level 7 clean.
 
 Prose: **zero em dashes and zero en dashes**, and five ellipses, which are all the truncation

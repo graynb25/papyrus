@@ -1,8 +1,8 @@
 # Community translations
 
-> **Status: proposed.** Phase 1 is not implemented yet. Do not open community
-> contributions until `l10n:check`, the glossary, and the native-review rule exist.
-> Until then, treat the current catalogs as AI drafts.
+> **Status: blocked.** The catalog checker `l10n:check` exists, but community
+> contributions stay closed until an approved glossary and a named native reviewer
+> exist. Until then, treat the current catalogs as AI drafts.
 
 This document explains how Papyrus translations are structured, how a community
 translation is proposed, reviewed, validated and released, and what must be built
@@ -105,17 +105,21 @@ native speaker who reviewed the translation.
 
 ### Phase 0: Decisions and glossary
 
-Deliverables:
+The owner has recorded these decisions:
 
-- A named pilot locale and native reviewer.
-- The first surface: auth, app shell, library, series page, reader labels, and the
-  first-run tour.
-- A glossary at `lang/glossary/{locale}.md` with approved terms and examples.
-- A coverage threshold. Recommended: 100 percent for release-ready, 90 percent
-  for a preview label, below 90 percent hidden from the selector.
-- A legal and FAQ decision. Recommended: keep English until the owner approves a
-  translated legal text.
-- A licence statement. Contributions are accepted under the project MIT licence.
+| Question | Decision |
+| --- | --- |
+| Pilot locale | Spanish (`es`) |
+| Pilot surface | Auth, app shell, library, series page, reader labels, and the nine-step tour |
+| Native reviewer | A named independent native speaker, with the review date recorded. The name is not recorded yet. |
+| Coverage | 100 percent to release, 90 percent for a preview label, below 90 percent hidden from the selector |
+| Legal and FAQ | English until the owner approves localized copy |
+| Catalog order | App first, launcher second, installer last |
+
+Still open:
+
+- The native reviewer's name and review date.
+- Approved glossary terminology. `lang/glossary/es.md` is a draft notice only.
 - A freeze on English copy for the pilot window.
 
 Exit: the maintainer, reviewer, glossary, scope and threshold are written down.
@@ -133,6 +137,10 @@ Deliverables:
   `resources/views`, `app` and `routes`, with a dynamic-key allowlist.
 - A Composer script and a CI step.
 - Tests for the command itself, including a deliberately broken catalog.
+
+The catalog checker and its tests are implemented. The generalized key scan and
+an explicit CI step are not part of this slice; the checker runs through the
+Composer `test` script that CI already calls.
 
 Exit: a missing key, a changed placeholder, or a malformed catalog fails CI with
 a message a contributor can act on.
@@ -156,9 +164,10 @@ the maintainer can review it without inventing a process.
 
 ### Phase 3: Pilot locale
 
-Recommended pilot: Spanish, scoped to auth, app shell, library, series page, reader
-labels, and the nine-step tour. Spanish already covers the broadest surface and is
-the current terminology glossary.
+The pilot is Spanish, scoped to auth, app shell, library, series page, reader
+labels, and the nine-step tour. Spanish already covers the broadest surface. Its
+glossary is still a draft, so terminology must be agreed before a native review
+starts.
 
 Deliverables:
 
@@ -286,7 +295,7 @@ Record the review in `lang/README.md`:
 
 | Locale | Code | Status | Reviewer | Reviewed | Coverage | Source commit |
 | --- | --- | --- | --- | --- | --- | --- |
-| Spanish | `es` | AI draft | none | none | 100 percent keys | current |
+| Spanish | `es` | AI draft awaiting named native review | to be named | | 100 percent keys | current |
 | French | `fr` | AI draft | none | none | 100 percent keys | current |
 | Brazilian Portuguese | `pt_BR` | AI draft | none | none | 100 percent keys | current |
 
@@ -297,86 +306,72 @@ a locale as native-reviewed until its row says so.
 
 ### `l10n:check`
 
-`l10n:check` is the Phase 1 deliverable. It should fail before the full test suite.
-This is the target shape, not an existing command:
+`php artisan l10n:check` checks every catalogued locale in `config/papyrus.php`.
+The rules live in `App\Support\Localization\CatalogChecker` and the command is
+`App\Console\Commands\CheckTranslations`.
 
-```php
-final class CheckTranslations extends Command
-{
-    protected $signature = 'l10n:check {--locale=*}';
+Options:
 
-    public function handle(): int
-    {
-        $source = $this->catalog('es');
-        $locales = $this->option('locale') ?: ['es', 'fr', 'pt_BR'];
-        $failed = false;
+- `--locale=*` checks only the named locales. Repeat the option for more than one.
+  English is skipped with a note because its keys are the copy.
+- `--min-coverage=` fails a locale below the given percentage. The pilot policy is
+  100 percent to release, 90 percent for a preview label, and below 90 percent
+  hidden from the selector.
 
-        foreach ($locales as $locale) {
-            $catalog = $this->catalog($locale);
+Checks:
 
-            foreach (array_keys($source) as $key) {
-                if (! array_key_exists($key, $catalog)) {
-                    $this->error("{$locale}: missing key: {$key}");
-                    $failed = true;
-                }
-            }
+- The locale is catalogued in `config/papyrus.php`.
+- `lang/{locale}.json` exists, is UTF-8 without a BOM, uses LF line endings, ends
+  with a newline, has no trailing whitespace, and uses four-space JSON indentation.
+- `json_decode` with `JSON_THROW_ON_ERROR` accepts the file, the top level is an
+  object, keys and values are strings, and no object repeats a key at any depth.
+- The key set and order match `lang/es.json`. Spanish skips parity because it is
+  the source catalog.
+- Each value is non-empty and preserves the sorted placeholder list, pipe branch
+  count, sorted selector list, sorted HTML fragment list, and leading and trailing
+  space widths of its English key.
+- No key or value contains U+2013 or U+2014.
+- Coverage is the number of present, non-empty keys divided by the Spanish key
+  count.
 
-            foreach ($catalog as $key => $value) {
-                if ($this->placeholders($key) !== $this->placeholders($value)) {
-                    $this->error("{$locale}: placeholder mismatch: {$key}");
-                    $failed = true;
-                }
+A failure is one line per problem:
 
-                if (substr_count($key, '|') !== substr_count($value, '|')) {
-                    $this->error("{$locale}: plural branch mismatch: {$key}");
-                    $failed = true;
-                }
-            }
-        }
-
-        return $failed ? self::FAILURE : self::SUCCESS;
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    private function catalog(string $locale): array
-    {
-        return json_decode(
-            (string) file_get_contents(lang_path("{$locale}.json")),
-            true,
-            512,
-            JSON_THROW_ON_ERROR,
-        );
-    }
-
-    /**
-     * @return list<string>
-     */
-    private function placeholders(string $value): array
-    {
-        preg_match_all('/:[A-Za-z_][A-Za-z0-9_]*/', $value, $matches);
-        $placeholders = $matches[0];
-        sort($placeholders);
-
-        return $placeholders;
-    }
-}
+```text
+l10n:check FAIL lang/fr.json [missing-key] "Hello": the key is missing from the catalog
 ```
 
-The real command also needs selectors, markup, edge spaces, BOM, CRLF, empty
-values, duplicate keys and coverage. Duplicate keys need a JSON tokenizer or a
-small duplicate-key detector, because `json_decode` keeps only the last value.
+`{file}` is repository relative with forward slashes. `{key}` is the JSON encoded
+English key, or `-` for a file level problem. The rule names are `unknown-locale`,
+`missing-file`, `invalid-json`, `not-object`, `non-string-key`, `non-string-value`,
+`duplicate-key`, `missing-key`, `extra-key`, `key-order`, `empty-value`,
+`placeholder-mismatch`, `branch-mismatch`, `selector-mismatch`, `markup-mismatch`,
+`edge-space-mismatch`, `bom`, `crlf`, `invalid-utf8`, `trailing-whitespace`, `dash`,
+and `coverage`.
+
+Exit codes: 0 when every checked locale passes, 1 when any problem is found, and 2
+for invalid usage such as a non-numeric `--min-coverage`.
 
 ### CI
 
-```yaml
-- name: Check translation catalogs
-  run: php artisan l10n:check --locale=es --locale=fr --locale=pt_BR
+The `l10n:check` Composer script runs the command, and the `test` script runs it
+immediately before the test suite. CI already calls `composer ci:check`, so the
+checker runs there without a workflow change:
+
+```json
+"l10n:check": [
+    "@php artisan l10n:check"
+],
+"test": [
+    "@php artisan config:clear --ansi",
+    "@lint:check",
+    "@types:check",
+    "@l10n:check",
+    "@php artisan test --parallel"
+]
 ```
 
-Run this before the full suite. Keep `CatalogParityTest` as the release gate and
-use the command as the fast contributor signal.
+Keep `CatalogParityTest` as the release gate and use the command as the fast
+contributor signal.
 
 ### Tests
 
@@ -501,27 +496,43 @@ Rollback:
 
 ## Requirements before opening contributions
 
-- A pilot locale and named native reviewer.
-- A glossary, not just the AI draft.
+- A pilot locale and named native reviewer. The pilot locale is decided; the
+  reviewer is still to be named.
+- A glossary, not just the AI draft. `lang/glossary/es.md` is a draft notice, so
+  the terminology is still open.
 - A frozen English source for the pilot.
-- `l10n:check` and CI.
+- `l10n:check` and CI. The command exists and runs through the Composer `test`
+  script.
 - The contribution guide, templates, labels and CODEOWNERS.
-- A coverage threshold and a fallback rule.
+- A coverage threshold and a fallback rule. The threshold is decided; the
+  fallback rule already exists in `App\Support\Locale`.
 - A review status table in `lang/README.md`.
 - A licence and moderation statement.
 - A release and rollback process.
-- A decision on launcher and installer catalogs. Recommended: app first, launcher
+- A decision on launcher and installer catalogs. Decided: app first, launcher
   second, installer last.
 
-## Decisions needed
+## Decisions
 
-1. Pilot locale and native reviewer.
-2. App-only or app plus launcher for the first contribution.
+Recorded by the owner:
+
+1. Pilot locale: Spanish (`es`).
+2. Native reviewer: a named independent native speaker, with the review date
+   recorded in `lang/README.md`.
+3. Pilot surface: auth, app shell, library, series page, reader labels, and the
+   nine-step tour.
+4. Coverage: 100 percent to release, 90 percent for a preview label, below 90
+   percent hidden from the selector.
+5. Legal and FAQ: English until the owner approves localized copy.
+6. Catalog order: app first, launcher second, installer last.
+
+Still open:
+
+1. The reviewer's name and review date.
+2. Approved glossary terminology.
 3. Framework PHP groups: owner-maintained or trusted upstream.
-4. Coverage threshold and preview policy.
-5. Legal and FAQ stay English, or a separate approved project.
-6. Credit format and whether a DCO is required.
-7. When to evaluate Weblate or Crowdin.
+4. Credit format and whether a DCO is required.
+5. When to evaluate Weblate or Crowdin.
 
 ## Definition of done for the first locale
 

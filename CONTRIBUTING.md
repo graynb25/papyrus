@@ -4,13 +4,15 @@
 
 ```
 composer ci:check
+python ../.tools/suwayomi/check-dashes.py
 python tools/check-machine-detail.py
 python tools/test-check-machine-detail.py
 ```
 
-`composer ci:check` is what CI runs: pint, phpstan, and the suite. The last two are local-only and
-are stricter than CI was, so **a local run is stricter than CI**. Run all of it, every time. A change is
-not finished until it has been run **against the change**, not against the branch it was based on.
+`composer ci:check` is what CI runs: pint, phpstan, and the suite. The last three are local-only and
+are stricter than CI was, so **a local run is stricter than CI**. Together they are the six gates.
+Run all of it, every time. A change is not finished until it has been run **against the change**,
+not against the branch it was based on.
 
 Then commit.
 
@@ -22,8 +24,8 @@ Local commits are free. A push spends CI minutes that somebody is paying for.
 ## Before you start
 
 - **[ARCHITECTURE.md](ARCHITECTURE.md)** is the map. Read it first; it will save you an hour.
-- **[docs/ENGINEERING-NOTES.md](docs/ENGINEERING-NOTES.md)** is 270-odd numbered lessons. Each one
-  is a mistake that was actually made here. Grep it before solving anything that sounds familiar.
+- **[docs/ENGINEERING-NOTES.md](docs/ENGINEERING-NOTES.md)** is more than 330 numbered lessons. Each
+  one is a mistake that was actually made here. Grep it before solving anything that sounds familiar.
 - **[docs/DESKTOP-PACKAGING.md](docs/DESKTOP-PACKAGING.md)** if you are touching the launcher, and
   **[docs/DISTRIBUTION.md](docs/DISTRIBUTION.md)** if you are touching shipping.
 
@@ -217,7 +219,7 @@ A run that checked nothing is not a passing run. `ANCHOR MISSING` is the one to 
   the wrong directory reads as zero rows with no error.
 - **Copy `database.sqlite` with its `-wal`.** The write-ahead log holds rows not yet in the main file.
 - **A fresh install is the only place certain defects are visible.** Run
-  `.tools/verify-installer.ps1` after touching the launcher, `Papyrus.cmd`, the data location rule or
+  `..\.tools\verify-installer.ps1` after touching the launcher, `Papyrus.cmd`, the data location rule or
   the installer.
 - **Livewire single-file components are named with U+26A1 (`⚡`)**, not an ASCII question mark. Writing
   one through a shell fails, because PowerShell and .NET both reject `?` in a path.
