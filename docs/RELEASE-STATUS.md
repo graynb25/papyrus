@@ -9,6 +9,9 @@ Updated 2026-12-08.
 - **CI record push 2026-12-08.** The docs-only commit `ecc35f5` was pushed to main and CI run
   48120898504 finished with `success` on that head in about seven minutes. No product code or
   artifact changed in that push.
+- **Review fixes push 2026-12-08.** Main moved to `7857165` with five `l10n:check` defect fixes
+  found by direct code review. CI run 48127137325 finished with `success` on that head in about six
+  minutes. Staging stayed at `e017d0b`; no installer or portable artifact changed.
 - **1.7.1 is published.** It is a security release: the passkey certificate stack is updated to
   `spomky-labs/cbor-php` 3.5.0, `spomky-labs/pki-framework` 1.6.4 and `web-auth/webauthn-lib`
   5.3.18, closing 14 December advisories, and it includes the instant series controls merged
