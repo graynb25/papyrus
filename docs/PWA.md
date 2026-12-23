@@ -31,9 +31,16 @@ offline page cannot be registered.
 
 The service worker caches:
 
-- the public icons, the manifest and `offline.html`;
+- the precached shell assets: `/offline.html`, `/manifest.webmanifest`, `/icon-192.png`,
+  `/icon-256.png`, `/icon-512.png`, `/icon-maskable-512.png`, `/apple-touch-icon.png` and
+  `/favicon.svg`;
 - hashed build assets under `/build/` on demand;
 - nothing else.
+
+The other icons (`/icon-1024.png`, `/icon-maskable-192.png`, `/icon-monochrome-512.png`, the
+`favicon-16.png`, `-32` and `-48` PNGs and `favicon.ico`) are not precached. The browser
+fetches them over the network normally, and the fetch handler does not put them in Cache
+Storage.
 
 It deliberately does **not** cache:
 
@@ -73,9 +80,32 @@ the installed app does not delete the server's library.
 - `resources/views/pwa/service-worker.blade.php` is the worker, with the cache name tied to the
   build.
 - `public/offline.html` is the self-contained fallback page.
-- `resources/views/partials/head.blade.php` adds the manifest, theme colour, Apple metadata and
+- `resources/views/partials/head.blade.php` adds the manifest, the light and dark theme colours,
+  the favicons, Apple metadata and
   version tags.
-- `packaging/make-icon.php` writes the 192, 256, 512 and maskable 512 icons.
+- `packaging/make-icon.php` writes every icon: the favicons, the 192, 256, 512 and 1024 icons,
+  the maskable 192 and 512, the monochrome 512 and the Apple touch icon.
+
+### Icons by platform
+
+| Platform | Reads |
+| --- | --- |
+| Desktop tabs | `favicon.svg`, with `favicon.ico` and `favicon-16.png`, `-32`, `-48` for browsers without SVG favicons |
+| Chrome and Edge install, desktop | manifest `any` icons, 192 to 1024 |
+| Android home screen | manifest `maskable` 192 and 512, cropped to the launcher's shape |
+| Android themed icons and notification badge | manifest `monochrome` 512, the book alone, read for its alpha |
+| iOS and iPadOS home screen | `apple-touch-icon.png`, opaque 180, full bleed because iOS applies its own rounded mask |
+| Windows shortcuts and installer | `favicon.ico`, 16, 20, 24, 32, 40, 48, 64, 128 and 256 frames |
+
+The page's theme colour follows the backdrop rather than the brand: `#FAF9F6` in light and
+`#08090B` in dark, chosen by `prefers-color-scheme`, which is what Flux's default "system"
+appearance follows. The manifest carries the dark value as `theme_color` and `background_color`,
+because a manifest has one colour and every layout renders dark server side. A reader who picks
+light or dark by hand in Settings gets the page in that appearance, while the browser bar still
+follows the system setting.
+
+The favicon has no dark variant. The tile is opaque vermilion with a white book, and rendered at
+16 and 32 pixels on `#FFFFFF` and on `#1D2027` it reads the same on both.
 
 The manifest and worker routes are public because the browser fetches them before sign-in. The
 worker response is `no-cache`; a reverse proxy or CDN must not cache `/sw.js` more aggressively
@@ -91,7 +121,10 @@ On 2026-12-06 a Chromium run through Playwright against a scratch checkout verif
 
 - the service worker registered and became active;
 - Chrome reported no installability errors;
-- the manifest, 512 icon and maskable icon were present;
+- the manifest, the 512 icon and a maskable icon were present. That run predates the completed
+  icon set, so it checked only the icons that existed then and did not cover the 1024 `any`
+  icon, the maskable 192 icon, the monochrome 512 icon, the favicon 16, 32 and 48 PNGs or the
+  20 and 40 ICO frames;
 - the About install row showed the browser fallback, then showed the button when a
   `beforeinstallprompt` event was supplied, and hid it after the prompt was answered;
 - Cache Storage held only the public shell assets, with no login, library, settings, Suwayomi,
@@ -99,5 +132,10 @@ On 2026-12-06 a Chromium run through Playwright against a scratch checkout verif
 - offline navigation to `/library` showed the Papyrus offline page and its retry link.
 
 The screenshots and the run output are under `build/pwa-results/`. This is browser acceptance
-evidence, not a PHP test. The PHP suite covers the manifest fields, worker headers and content,
-head metadata, icon sizes and the offline page's self-containment.
+evidence, not a PHP test. The completed icon set is covered by the PHP suite instead: `PwaTest`
+decodes every manifest icon against its declared size, checks the corner and edge transparency
+each platform expects, measures the maskable and monochrome books against the 40 percent safe
+zone, checks the head favicon links and the offline light and dark theme colours, and verifies
+that the ICO frames are PNGs whose 16, 32 and 48 frames are byte-identical to the favicon PNG
+files. The PHP suite also covers the manifest fields, worker headers and content, head metadata,
+icon sizes and the offline page's self-containment.
